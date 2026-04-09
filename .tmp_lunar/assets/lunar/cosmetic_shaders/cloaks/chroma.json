@@ -1,0 +1,9 @@
+{
+  "passes": [
+    {
+      "name": "chroma",
+      "outtarget": "minecraft:main",
+      "intarget": "minecraft:main"
+    }
+  ]
+}

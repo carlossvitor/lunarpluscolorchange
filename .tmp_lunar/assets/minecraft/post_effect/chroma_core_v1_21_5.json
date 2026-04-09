@@ -1,0 +1,24 @@
+{
+  "passes": [
+    {
+      "blend": {
+        "func": "add",
+        "srcrgb": "one",
+        "dstrgb": "zero"
+      },
+      "vertex_shader": "minecraft:v1_21_5/program/chroma_core",
+      "fragment_shader": "minecraft:v1_21_2/program/chroma_core",
+      "attributes": [ "Position" ],
+      "uniforms": [
+        { "name": "TimeSeconds", "type": "float",     "count": 1,  "values": [ 0.0 ] }
+      ],
+      "output": "minecraft:main",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        }
+      ]
+    }
+  ]
+}

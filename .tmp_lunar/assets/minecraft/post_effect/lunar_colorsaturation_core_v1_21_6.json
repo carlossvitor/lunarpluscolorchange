@@ -1,0 +1,67 @@
+{
+  "targets": {
+    "swap": {}
+  },
+  "passes": [
+    {
+      "blend": {
+        "func": "add",
+        "srcrgb": "one",
+        "dstrgb": "zero"
+      },
+      "vertex_shader": "minecraft:post/sobel",
+      "fragment_shader": "minecraft:v1_21_6/program/lunar_colorsaturation_core",
+      "uniforms": {
+        "LunarFragmentUniforms": [
+          {
+            "name": "hue",
+            "type": "float",
+            "value": 0.0
+          },
+          {
+            "name": "Brightness",
+            "type": "float",
+            "value": 0.5
+          },
+          {
+            "name": "Contrast",
+            "type": "float",
+            "value": 0.5
+          },
+          {
+            "name": "Saturation",
+            "type": "float",
+            "value": 0.9
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "sampler_name": "Diffuse",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "swap"
+    },
+    {
+      "vertex_shader": "minecraft:post/blit",
+      "fragment_shader": "minecraft:post/blit",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [ 1.0, 1.0, 1.0, 1.0 ]
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap"
+        }
+      ],
+      "output": "minecraft:main"
+    }
+  ]
+}

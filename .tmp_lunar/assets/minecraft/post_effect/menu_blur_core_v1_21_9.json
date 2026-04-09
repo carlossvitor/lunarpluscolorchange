@@ -1,0 +1,120 @@
+{
+  "targets": {
+    "swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:v1_21_6/program/menu_blur_core",
+      "uniforms": {
+        "LunarFragmentUniforms": [
+          {
+            "name": "BlurDir",
+            "type": "vec2",
+            "value": [ 1.0, 0.0 ]
+          },
+          {
+            "name": "Radius",
+            "type": "float",
+            "value": 12.0
+          },
+          {
+            "name": "Progress",
+            "type": "float",
+            "value": 0.0
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main",
+          "bilinear": true
+        }
+      ],
+      "output": "swap"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:v1_21_6/program/menu_blur_core",
+      "uniforms": {
+        "LunarFragmentUniforms": [
+          {
+            "name": "BlurDir",
+            "type": "vec2",
+            "value": [ 0.0, 1.0 ]
+          },
+          {
+            "name": "Radius",
+            "type": "float",
+            "value": 12.0
+          },
+          {
+            "name": "Progress",
+            "type": "float",
+            "value": 0.0
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap",
+          "bilinear": true
+        }
+      ],
+      "output": "minecraft:main"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:v1_21_6/program/menu_blur_core",
+      "uniforms": {
+        "LunarFragmentUniforms": [
+          {
+            "name": "BlurDir",
+            "type": "vec2",
+            "value": [ 1.0, 0.0 ]
+          },
+          {
+            "name": "Radius",
+            "type": "float",
+            "value": 12.0
+          },
+          {
+            "name": "Progress",
+            "type": "float",
+            "value": 0.0
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main",
+          "bilinear": true
+        }
+      ],
+      "output": "swap"
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap"
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [ 1.0, 1.0, 1.0, 1.0 ]
+          }
+        ]
+      }
+    }
+  ]
+}

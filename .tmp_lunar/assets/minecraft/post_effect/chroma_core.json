@@ -1,0 +1,14 @@
+{
+  "passes": [
+    {
+      "program": "minecraft:v1_21_2/program/chroma_core",
+      "output": "minecraft:main",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        }
+      ]
+    }
+  ]
+}

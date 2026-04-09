@@ -1,0 +1,8 @@
+{
+  "compatibilityLevel": "JAVA_8",
+  "package": "dev.carli.lunarpluschanger.mixins",
+  "mixins": [
+    "MixinAbstractClientPlayer",
+    "MixinGuiPlayerTabOverlay"
+  ]
+}
