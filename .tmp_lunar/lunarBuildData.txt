@@ -1,9 +1,0 @@
-# Build data for Lunar Client
-gitBranch=master
-gitHash=b6e2674
-fullGitHash=b6e2674f12a598bb534964601cff33a39dcde9d0
-production=true
-proguardUuid=2b97817c-aec3-44f3-baff-c2ce86f0939c
-lunarVersion=2.21.35-2615
-uiBranch=master
-uiGitHash=529bccde545918d8af112935a7b3e57f706190aa

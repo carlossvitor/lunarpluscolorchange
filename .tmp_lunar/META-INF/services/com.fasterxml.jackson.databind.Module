@@ -1,2 +1,0 @@
-org.openapitools.jackson.nullable.JsonNullableModule
-com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
